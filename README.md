@@ -38,6 +38,10 @@ It does **not** cover retrieval RESULTS, which need an indexed corpus and theref
 
 ## Optional search share v1
 
+The [search share contract](https://github.com/dirstral/dirstral-spec/tree/main/spec/shares/v1)
+was introduced in Dirstral spec 0.112.0. The regular suite starts a server
+without a share policy, so a green default run skips this profile.
+
 Run against a configured, indexed test share. Set `DIRSTRAL_SHARE_TOKEN` in the
 environment beforehand. Use a disposable grant with room for one successful
 search and set `DIRSTRAL_SHARE_QUERY` to a term with a known match. The default

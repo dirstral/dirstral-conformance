@@ -69,7 +69,8 @@ func TestSearchShareV1(t *testing.T) {
 		}}
 		resp, err := transport.Do(req)
 		if err != nil {
-			t.Fatalf("%s: request failed: %v", method, err)
+			// A malformed response can echo the bearer grant in the error text.
+			t.Fatalf("%s: share request failed (%T)", method, err)
 		}
 		defer resp.Body.Close()
 		if resp.StatusCode != status || resp.Header.Get("Mcp-Session-Id") != "" {
