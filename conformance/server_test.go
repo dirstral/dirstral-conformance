@@ -115,7 +115,7 @@ func requireServer(t *testing.T, files map[string]string) *server {
 // account decide a conformance result.
 var credentialEnvPrefixes = []string{
 	"MISTRAL_", "OPENAI_", "GEMINI_", "GOOGLE_", "ANTHROPIC_", "COHERE_",
-	"VOYAGE_", "ELEVENLABS_", "HF_", "HUGGINGFACE_", "AZURE_", "DIR2MCP_",
+	"VOYAGE_", "ELEVENLABS_", "HF_", "HUGGINGFACE_", "AZURE_", "DIR2MCP_", "DIRSTRAL_SHARE_",
 }
 
 func scrubbedEnv() []string {
