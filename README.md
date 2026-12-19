@@ -35,3 +35,22 @@ Without `DIR2MCP_BINARY` the suite compiles and skips. It says so loudly rather 
 The harness starts the server `--read-only` and with provider credentials stripped from its environment, because a conformance result must not depend on whose machine it runs on. That covers the protocol surface: handshake, sessions, tool schemas, the error taxonomy.
 
 It does **not** cover retrieval RESULTS, which need an indexed corpus and therefore an embedding credential. Those assertions are marked and skipped rather than written to pass vacuously.
+
+## Optional search share v1
+
+Run against a configured, indexed test share. Set `DIRSTRAL_SHARE_TOKEN` in the
+environment beforehand. Use a disposable grant with room for one successful
+search and set `DIRSTRAL_SHARE_QUERY` to a term with a known match. The default
+query is `archive`.
+
+```bash
+DIRSTRAL_SHARE_URL=https://publisher.example/shares/reports/mcp \
+DIRSTRAL_SHARE_QUERY="offshore wind" \
+go test -count=1 -v ./conformance -run '^TestSearchShareV1$'
+```
+
+This separate test needs no binary. It checks authorization, stateless
+handshake, the restricted tool list, invalid arguments, provenance and span
+projection. It fails on zero hits so an empty index cannot masquerade as
+successful retrieval. It skips only when both share variables are absent.
+The test refuses redirects and requires HTTPS except on loopback.
