@@ -41,7 +41,7 @@ jobs:
       - name: Build the reference implementation
         uses: actions/checkout@v4
         with:
-          repository: dirstral/dir2mcp
+          repository: elsefind/dir2mcp
           path: .impl/dir2mcp
           submodules: recursive
           persist-credentials: false
