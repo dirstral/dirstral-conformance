@@ -1,14 +1,15 @@
-# dirstral-conformance
+# Elsefind conformance suite
 
-Language-agnostic black-box conformance harness for dirstral-spec compliant MCP servers.
+This suite checks whether an MCP server implements the
+[Elsefind specification](https://github.com/elsefind/elsefind-spec). It runs
+the server as a separate process and tests it over HTTP. The reference server
+is `dir2mcp`. Other implementations can use the same tests.
 
 ## Why this exists outside the reference implementation
 
-`dirstral-spec` mandates it. From `spec/versioning.md`, the breaking-change process:
-
-> 5. `dirstral-conformance` must add a new test suite for the new behavior
-
-dir2mcp has its own in-tree conformance suite, and it is good, but it is Go-package-scoped and can only ever validate dir2mcp. The compatibility matrix names more than one implementation. A harness that drives a *binary* is the only thing that can hold all of them to the same contract.
+The [versioning policy](https://github.com/elsefind/elsefind-spec/blob/main/spec/versioning.md)
+requires new conformance coverage for each breaking change. Testing a binary
+lets the same suite check servers written in different languages.
 
 ## Scope
 
@@ -38,9 +39,12 @@ It does **not** cover retrieval RESULTS, which need an indexed corpus and theref
 
 ## Optional search share v1
 
-The [search share contract](https://github.com/dirstral/dirstral-spec/tree/main/spec/shares/v1)
-was introduced in Dirstral spec 0.112.0. The regular suite starts a server
+The [search share contract](https://github.com/elsefind/elsefind-spec/tree/main/spec/shares/v1)
+was introduced in spec 0.112.0. The regular suite starts a server
 without a share policy, so a green default run skips this profile.
+
+The Elsefind name change preserves the `dirstral_search_share` MCP tool and
+the `DIRSTRAL_SHARE_*` environment variables used by this test.
 
 Run against a configured, indexed test share. Set `DIRSTRAL_SHARE_TOKEN` in the
 environment beforehand. Use a disposable grant with room for one successful

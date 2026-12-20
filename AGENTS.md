@@ -7,7 +7,7 @@ Operational guide for coding agents working in this repository.
 ## Before you start
 
 - Re-check whether the requested plan still matches the current codebase before making changes.
-- Review relevant context first: `README.md`, the canonical `dirstral-spec` docs
+- Review relevant context first: `README.md`, the canonical `elsefind-spec` docs
   (the spec this harness verifies against), and the affected files under
   `conformance/`.
 - Preserve the black-box, implementation-agnostic design: the harness drives a
@@ -15,8 +15,8 @@ Operational guide for coding agents working in this repository.
 
 ## Project summary
 
-dirstral-conformance is a language-agnostic, black-box conformance harness for
-`dirstral-spec` compliant MCP servers. It launches a server binary (chosen via
+elsefind-conformance is a language-agnostic, black-box conformance harness for
+`elsefind-spec` compliant MCP servers. It launches a server binary (chosen via
 the `DIR2MCP_BINARY` env var) and speaks MCP to it over Streamable HTTP,
 asserting lifecycle/session
 behavior, tool schema conformance, canonical error behavior, and x402 request-
@@ -29,7 +29,7 @@ gating mode behavior. It never imports server internals.
 - `conformance/client_test.go` - stdlib MCP client over streamable HTTP
 - `conformance/suite_test.go` - fixture corpus + lifecycle, tools/list, session and error assertions
 - `conformance/answer_provenance_test.go` - SPEC 9.4.5
-- `go.mod` - module `dirstral-conformance`, Go 1.24.2, no dependencies
+- `go.mod` - module `elsefind-conformance`, Go 1.24.2, no dependencies
 - `.github/workflows/go.yml` - "Conformance CI": builds the reference implementation from source and RUNS the suite against it
 - `.goreleaser.yml` - release metadata only (`builds: skip`; no binaries shipped)
 - `README.md` - scope and usage

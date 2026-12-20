@@ -2,17 +2,17 @@
 
 ## Project
 
-dirstral-conformance is a language-agnostic, black-box conformance harness for
-`dirstral-spec` compliant MCP servers. It launches a server **binary**, speaks
+elsefind-conformance is a language-agnostic, black-box conformance harness for
+`elsefind-spec` compliant MCP servers. It launches a server **binary**, speaks
 MCP to it over streamable HTTP, and asserts only externally-observable
 behaviour. It must never import an implementation's internals.
 
 ## Why this repo exists, and why the work does not belong in dir2mcp
 
-`dirstral-spec` mandates it. From `spec/versioning.md`, the breaking-change
+`elsefind-spec` mandates it. From `spec/versioning.md`, the breaking-change
 process:
 
-> 5. `dirstral-conformance` must add a new test suite for the new behavior
+> 5. `elsefind-conformance` must add a new test suite for the new behavior
 
 dir2mcp has its own in-tree conformance suite under `tests/conformance/`, and
 it is good. It is also Go-package-scoped, so it can only ever validate dir2mcp.
@@ -34,7 +34,7 @@ instead and nothing came back here.
     session-recovery and error-taxonomy assertions
   - `answer_provenance_test.go` - SPEC 9.4.5
   - `schema_test.go` - helpers for reading an advertised tool schema
-- `go.mod` - module `dirstral-conformance`, Go 1.24.2, **no dependencies**
+- `go.mod` - module `elsefind-conformance`, Go 1.24.2, **no dependencies**
 - `.github/workflows/go.yml` - builds the reference implementation from source
   and runs the suite against it
 - `.goreleaser.yml` - release metadata only (`builds: skip`)
